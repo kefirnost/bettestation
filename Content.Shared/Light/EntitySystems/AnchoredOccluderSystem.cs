@@ -13,7 +13,7 @@ namespace Content.Shared.Light.EntitySystems;
 /// </summary>
 public sealed class AnchoredOccluderSystem : EntitySystem
 {
-    private const int CircleSegments = 12;
+    private const int CircleSegments = PhysicsConstants.MaxPolygonVertices;
 
     [Dependency] private OccluderSystem _occluders = default!;
 
