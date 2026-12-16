@@ -45,20 +45,15 @@ public sealed class AnchoredOccluderSystem : EntitySystem
             return;
         }
 
-        // A light located inside its own occluder is rejected by the engine's
-        // point-light renderer. Keep light-emitting entities out of this
-        // automatic path so their lights continue to work normally.
-        if (HasComp<SharedPointLightComponent>(uid))
-        {
-            if (TryComp(uid, out OccluderComponent? lightOccluder))
-                _occluders.SetEnabled(uid, false, lightOccluder);
+        var hasLight = TryComp(uid, out SharedPointLightComponent? pointLight);
 
-            return;
-        }
-
-        if (TryComp(uid, out OccluderComponent? occluder))
+        // A point light embedded in its own occluder is rejected by the engine.
+        // Keep the occluder enabled only when the light's local origin is outside
+        // the blocking polygon (e.g. a wall lamp whose housing is below the bulb).
+        if (TryComp(uid, out OccluderComponent? existing))
         {
-            _occluders.SetEnabled(uid, true, occluder);
+            var enabled = !hasLight || !ContainsPoint(existing.Polygon, pointLight!.Offset);
+            _occluders.SetEnabled(uid, enabled, existing);
             return;
         }
 
@@ -67,6 +62,9 @@ public sealed class AnchoredOccluderSystem : EntitySystem
         {
             return;
         }
+
+        if (hasLight && ContainsPoint(polygon, pointLight!.Offset))
+            return;
 
         occluder = AddComp<OccluderComponent>(uid);
         _occluders.SetPolygon(uid, polygon, occluder);
