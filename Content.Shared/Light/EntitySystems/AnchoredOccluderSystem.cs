@@ -27,7 +27,7 @@ public sealed partial class AnchoredOccluderSystem : EntitySystem
         SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
     }
 
-    private void OnAnchorStateChanged(EntityUid uid, TransformComponent component, AnchorStateChangedEvent args)
+    private void OnAnchorStateChanged(EntityUid uid, TransformComponent component, ref AnchorStateChangedEvent args)
     {
         UpdateOccluder(uid, args.Anchored);
     }
