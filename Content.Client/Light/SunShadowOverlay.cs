@@ -3,6 +3,10 @@ using Content.Client.Graphics;
 using Content.Shared.Light.Components;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Maths;
+using Robust.Shared.Physics.Collision.Shapes;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -12,6 +16,7 @@ namespace Content.Client.Light;
 
 public sealed partial class SunShadowOverlay : Overlay
 {
+    private const int CircleShadowSegments = 8;
     private static readonly ProtoId<ShaderPrototype> MixShader = "Mix";
 
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
@@ -24,6 +29,7 @@ public sealed partial class SunShadowOverlay : Overlay
     private readonly SharedTransformSystem _xformSys;
 
     private readonly HashSet<Entity<SunShadowCastComponent>> _shadows = new();
+    private readonly HashSet<Entity<FixturesComponent>> _fixtureCasters = new();
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
 
@@ -94,6 +100,7 @@ public sealed partial class SunShadowOverlay : Overlay
 
             var expandedBounds = worldBounds.Enlarged(direction.Length() + 0.01f);
             _shadows.Clear();
+            _fixtureCasters.Clear();
 
             // Draw shadow polys to stencil
             args.WorldHandle.RenderInRenderTarget(res.Target,
@@ -123,23 +130,83 @@ public sealed partial class SunShadowOverlay : Overlay
                         // Need no rotation on matrix as sun shadow direction doesn't care.
                         var worldMatrix = Matrix3x2.CreateTranslation(worldPos);
                         var renderMatrix = Matrix3x2.Multiply(worldMatrix, invMatrix);
-                        var pointCount = ent.Comp.Points.Length;
 
-                        Array.Copy(ent.Comp.Points, indices, pointCount);
+                        worldHandle.SetTransform(renderMatrix);
+                        DrawShadowPolygon(worldHandle, ent.Comp.Points, worldRot, direction, indices);
+                    }
 
-                        for (var i = 0; i < pointCount; i++)
+                    // Most solid structures and machines have physics fixtures but no explicit
+                    // SunShadowCast component. Use their actual collision shapes as shadow casters.
+                    // Dynamic bodies (mobs, loose items, etc.) are excluded; static geometry and
+                    // manually moved kinematic objects such as vehicles still cast shadows.
+                    _lookup.GetEntitiesIntersecting(mapId, expandedBounds, _fixtureCasters, LookupFlags.Uncontained);
+                    var fixtureVertices = new Vector2[PhysicsConstants.MaxPolygonVertices];
+
+                    foreach (var ent in _fixtureCasters)
+                    {
+                        // Explicit casters are already rendered above and must not be drawn twice.
+                        if (_entManager.TryGetComponent(ent.Owner, out SunShadowCastComponent? _))
+                            continue;
+
+                        if (!_entManager.TryGetComponent(ent.Owner, out PhysicsComponent? physics) ||
+                            (physics.BodyType & BodyType.Dynamic) != 0)
                         {
-                            // Update point based on entity rotation.
-                            indices[i] = worldRot.RotateVec(indices[i]);
-
-                            // Add the offset point by the sun shadow direction.
-                            indices[pointCount + i] = indices[i] + direction;
+                            continue;
                         }
 
-                        var points = PhysicsHull.ComputePoints(indices, pointCount * 2);
+                        var xform = _entManager.GetComponent<TransformComponent>(ent.Owner);
+                        var (worldPos, worldRot) = _xformSys.GetWorldPositionRotation(xform);
+                        var worldMatrix = Matrix3x2.CreateTranslation(worldPos);
+                        var renderMatrix = Matrix3x2.Multiply(worldMatrix, invMatrix);
                         worldHandle.SetTransform(renderMatrix);
 
-                        worldHandle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, points, Color.White);
+                        foreach (var fixture in ent.Comp.Fixtures.Values)
+                        {
+                            if (!fixture.Hard)
+                                continue;
+
+                            switch (fixture.Shape)
+                            {
+                                case PolygonShape polygon:
+                                    DrawShadowPolygon(
+                                        worldHandle,
+                                        polygon.Vertices.AsSpan(0, polygon.VertexCount),
+                                        worldRot,
+                                        direction,
+                                        indices);
+                                    break;
+
+                                case PhysShapeAabb aabb:
+                                    var bounds = aabb.LocalBounds;
+                                    fixtureVertices[0] = bounds.BottomLeft;
+                                    fixtureVertices[1] = bounds.BottomRight;
+                                    fixtureVertices[2] = bounds.TopRight;
+                                    fixtureVertices[3] = bounds.TopLeft;
+                                    DrawShadowPolygon(
+                                        worldHandle,
+                                        fixtureVertices.AsSpan(0, 4),
+                                        worldRot,
+                                        direction,
+                                        indices);
+                                    break;
+
+                                case PhysShapeCircle circle:
+                                    for (var i = 0; i < CircleShadowSegments; i++)
+                                    {
+                                        var angle = MathF.Tau * i / CircleShadowSegments;
+                                        fixtureVertices[i] = circle.Position +
+                                            new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * circle.Radius;
+                                    }
+
+                                    DrawShadowPolygon(
+                                        worldHandle,
+                                        fixtureVertices.AsSpan(0, CircleShadowSegments),
+                                        worldRot,
+                                        direction,
+                                        indices);
+                                    break;
+                            }
+                        }
                     }
                 },
                 Color.Transparent);
@@ -161,6 +228,30 @@ public sealed partial class SunShadowOverlay : Overlay
                     worldHandle.DrawTextureRect(res.Target.Texture, worldBounds, Color.Black.WithAlpha(alpha));
                 }, null);
         }
+    }
+
+    private static void DrawShadowPolygon(
+        DrawingHandleWorld worldHandle,
+        ReadOnlySpan<Vector2> polygon,
+        Angle worldRotation,
+        Vector2 direction,
+        Vector2[] indices)
+    {
+        var pointCount = polygon.Length;
+        if (pointCount is < 3 or > PhysicsConstants.MaxPolygonVertices)
+            return;
+
+        for (var i = 0; i < pointCount; i++)
+        {
+            // Rotate the local fixture polygon into world orientation.
+            indices[i] = worldRotation.RotateVec(polygon[i]);
+
+            // Extrude the polygon along the current sun direction.
+            indices[pointCount + i] = indices[i] + direction;
+        }
+
+        var points = PhysicsHull.ComputePoints(indices, pointCount * 2);
+        worldHandle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, points, Color.White);
     }
 
     protected override void DisposeBehavior()
