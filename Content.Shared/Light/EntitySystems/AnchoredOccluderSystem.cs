@@ -15,6 +15,8 @@ public sealed class AnchoredOccluderSystem : EntitySystem
 {
     private const int CircleSegments = PhysicsConstants.MaxPolygonVertices;
 
+    private readonly Dictionary<EntityUid, bool> _previousEnabled = new();
+
     [Dependency] private OccluderSystem _occluders = default!;
 
     public override void Initialize()
@@ -23,6 +25,7 @@ public sealed class AnchoredOccluderSystem : EntitySystem
 
         SubscribeLocalEvent<TransformComponent, ComponentStartup>(OnTransformStartup);
         SubscribeLocalEvent<TransformComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
+        SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
     }
 
     private void OnTransformStartup(EntityUid uid, TransformComponent component, ComponentStartup args)
@@ -35,12 +38,20 @@ public sealed class AnchoredOccluderSystem : EntitySystem
         UpdateOccluder(uid, args.Anchored);
     }
 
+    private void OnTransformShutdown(EntityUid uid, TransformComponent component, ComponentShutdown args)
+    {
+        _previousEnabled.Remove(uid);
+    }
+
     private void UpdateOccluder(EntityUid uid, bool anchored)
     {
         if (!anchored)
         {
             if (TryComp(uid, out OccluderComponent? existing))
+            {
+                _previousEnabled.TryAdd(uid, existing.Enabled);
                 _occluders.SetEnabled(uid, false, existing);
+            }
 
             return;
         }
@@ -52,8 +63,18 @@ public sealed class AnchoredOccluderSystem : EntitySystem
         // the blocking polygon (e.g. a wall lamp whose housing is below the bulb).
         if (TryComp(uid, out OccluderComponent? existing))
         {
-            var enabled = !hasLight || !ContainsPoint(existing.Polygon, pointLight!.Offset);
-            _occluders.SetEnabled(uid, enabled, existing);
+            if (hasLight && ContainsPoint(existing.Polygon, pointLight!.Offset))
+            {
+                _previousEnabled.TryAdd(uid, existing.Enabled);
+                _occluders.SetEnabled(uid, false, existing);
+                return;
+            }
+
+            // Preserve explicit prototype settings such as disabled glass occluders.
+            // If anchoring previously disabled it, restore exactly its prior state.
+            if (_previousEnabled.Remove(uid, out var previousEnabled))
+                _occluders.SetEnabled(uid, previousEnabled, existing);
+
             return;
         }
 
