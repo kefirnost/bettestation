@@ -92,8 +92,10 @@ public sealed class AlertsComponentTests : GameTest
             }
 
             // we should be seeing 3 alerts - our health, and the 2 debug alerts, in a specific order.
-            Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(3));
-            var alertControls = clientAlertsUI.AlertContainer.Children.Select(c => (AlertControl)c);
+            Assert.That((clientAlertsUI.StatusAlertContainer.ChildCount + clientAlertsUI.VitalsAlertContainer.ChildCount), Is.GreaterThanOrEqualTo(3));
+            var alertControls = clientAlertsUI.StatusAlertContainer.Children
+                .Concat(clientAlertsUI.VitalsAlertContainer.Children)
+                .Select(c => (AlertControl)c);
             var alertIDs = alertControls.Select(ac => ac.Alert.ID).ToArray();
             var expectedIDs = new[] { HumanHealth, Debug1, Debug2 };
             // Corvax-IPC-start
@@ -112,8 +114,10 @@ public sealed class AlertsComponentTests : GameTest
         await Client.WaitAssertion(() =>
         {
             // we should be seeing 2 alerts now because one was cleared
-            Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(2));
-            var alertControls = clientAlertsUI.AlertContainer.Children.Select(c => (AlertControl)c);
+            Assert.That((clientAlertsUI.StatusAlertContainer.ChildCount + clientAlertsUI.VitalsAlertContainer.ChildCount), Is.GreaterThanOrEqualTo(2));
+            var alertControls = clientAlertsUI.StatusAlertContainer.Children
+                .Concat(clientAlertsUI.VitalsAlertContainer.Children)
+                .Select(c => (AlertControl)c);
             var alertIDs = alertControls.Select(ac => ac.Alert.ID).ToArray();
             var expectedIDs = new[] { HumanHealth, Debug2 };
             // Corvax-IPC-start
