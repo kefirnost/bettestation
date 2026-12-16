@@ -66,8 +66,43 @@ public sealed class AnchoredOccluderSystem : EntitySystem
         if (hasLight && ContainsPoint(polygon, pointLight!.Offset))
             return;
 
-        occluder = AddComp<OccluderComponent>(uid);
+        var occluder = AddComp<OccluderComponent>(uid);
         _occluders.SetPolygon(uid, polygon, occluder);
+    }
+
+    private static bool ContainsPoint(ReadOnlySpan<Vector2> polygon, Vector2 point)
+    {
+        if (polygon.Length < 3)
+            return false;
+
+        var inside = false;
+        var previous = polygon[^1];
+
+        foreach (var current in polygon)
+        {
+            var edge = current - previous;
+            var toPoint = point - previous;
+            var cross = edge.X * toPoint.Y - edge.Y * toPoint.X;
+
+            // Treat points on the boundary as embedded, matching the engine's
+            // rule that a light inside an occluder cannot cast shadows.
+            if (MathF.Abs(cross) <= 0.0001f &&
+                Vector2.Dot(toPoint, point - current) <= 0.0001f)
+            {
+                return true;
+            }
+
+            if ((current.Y > point.Y) != (previous.Y > point.Y) &&
+                point.X < (previous.X - current.X) * (point.Y - current.Y) /
+                (previous.Y - current.Y) + current.X)
+            {
+                inside = !inside;
+            }
+
+            previous = current;
+        }
+
+        return inside;
     }
 
     /// <summary>
