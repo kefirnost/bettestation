@@ -36,7 +36,7 @@
         !type:ImageParallaxTextureSource
         path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
       slowness: 0.998046875
-      scale: "1, 1"
+      scale: "0.7, 0.7"
       tiled: false
     - texture:
         !type:ImageParallaxTextureSource
@@ -80,6 +80,7 @@
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
+      scale: "0.7, 0.7"
       slowness: 0.998046875
       tiled: false
     - texture:
