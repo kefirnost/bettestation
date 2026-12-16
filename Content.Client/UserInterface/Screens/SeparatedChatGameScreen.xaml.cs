@@ -26,11 +26,19 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
         SetAnchorAndMarginPreset(TopLeftContainer, LayoutPreset.TopLeft, margin: 10);
         SetAnchorAndMarginPreset(Ghost, LayoutPreset.BottomWide, margin: 80);
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
-        SetAnchorAndMarginPreset(TopAlertsContainer, LayoutPreset.TopRight, margin: 10);
+        SetAnchorAndMarginPreset(Alerts, LayoutPreset.TopRight, margin: 10);
 
         ScreenContainer.OnSplitResizeFinished += () =>
             OnChatResized?.Invoke(new Vector2(ScreenContainer.SplitFraction, 0));
 
+        ViewportContainer.OnResized += ResizeActionContainer;
+
+    }
+
+    private void ResizeActionContainer()
+    {
+        const float verticalMargin = 120;
+        Actions.ActionsContainer.MaxGridHeight = Math.Max(64, ViewportContainer.Size.Y - verticalMargin);
     }
 
     public override ChatBox ChatBox => GetWidget<ChatBox>()!;
