@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.UserInterface.Systems.Alerts.Widgets;
 
 /// <summary>
-///     The status effects display on the right side of the screen.
+///     Displays status effects and vital indicators in separate HUD strips.
 /// </summary>
 [GenerateTypedNameReferences]
 public sealed partial class AlertsUI : UIWidget
@@ -17,24 +17,6 @@ public sealed partial class AlertsUI : UIWidget
     // also known as Control.Children?
     private readonly Dictionary<AlertKey, AlertControl> _alertControls = new();
     private readonly ISawmill _sawmill;
-
-    /// <summary>
-    ///     Lays alerts out horizontally when this widget is used in the top HUD strip.
-    /// </summary>
-    public bool Horizontal
-    {
-        get => _horizontal;
-        set
-        {
-            _horizontal = value;
-            if (StatusAlertContainer != null)
-                StatusAlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
-            if (VitalsAlertContainer != null)
-                VitalsAlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
-        }
-    }
-
-    private bool _horizontal;
 
     public AlertsUI()
     {
