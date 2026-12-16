@@ -23,20 +23,14 @@ public sealed partial class AlertsUIController : UIController, IOnStateEntered<G
         if (screen is null)
             yield break;
 
-        var vitals = screen.FindControl<AlertsUI>("VitalsAlerts");
-        var statuses = screen.FindControl<AlertsUI>("StatusAlerts");
-
-        if (vitals is not null || statuses is not null)
+        if (screen.FindControl<AlertsUI>("Alerts") is { } alerts)
         {
-            if (statuses is not null)
-                yield return statuses;
-            if (vitals is not null)
-                yield return vitals;
+            yield return alerts;
             yield break;
         }
 
-        if (UIManager.GetActiveUIWidgetOrNull<AlertsUI>() is { } alerts)
-            yield return alerts;
+        if (UIManager.GetActiveUIWidgetOrNull<AlertsUI>() is { } fallback)
+            yield return fallback;
     }
 
     public override void Initialize()
