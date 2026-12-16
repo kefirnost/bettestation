@@ -1,0 +1,123 @@
+using System;
+using System.Numerics;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Collision.Shapes;
+
+namespace Content.Shared.Light.EntitySystems;
+
+/// <summary>
+/// Registers anchored solid structures as light occluders.
+/// RobustToolbox's point-light shadow renderer uses OccluderComponent polygons,
+/// not physics fixtures directly, so anchored structures need a matching occluder.
+/// </summary>
+public sealed class AnchoredOccluderSystem : EntitySystem
+{
+    private const int CircleSegments = 12;
+
+    [Dependency] private OccluderSystem _occluders = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<TransformComponent, ComponentStartup>(OnTransformStartup);
+        SubscribeLocalEvent<TransformComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
+    }
+
+    private void OnTransformStartup(EntityUid uid, TransformComponent component, ComponentStartup args)
+    {
+        UpdateOccluder(uid, component.Anchored);
+    }
+
+    private void OnAnchorStateChanged(EntityUid uid, TransformComponent component, AnchorStateChangedEvent args)
+    {
+        UpdateOccluder(uid, args.Anchored);
+    }
+
+    private void UpdateOccluder(EntityUid uid, bool anchored)
+    {
+        if (!anchored)
+        {
+            if (TryComp(uid, out OccluderComponent? existing))
+                _occluders.SetEnabled(uid, false, existing);
+
+            return;
+        }
+
+        // A light located inside its own occluder is rejected by the engine's
+        // point-light renderer. Keep light-emitting entities out of this
+        // automatic path so their lights continue to work normally.
+        if (HasComp<SharedPointLightComponent>(uid))
+        {
+            if (TryComp(uid, out OccluderComponent? lightOccluder))
+                _occluders.SetEnabled(uid, false, lightOccluder);
+
+            return;
+        }
+
+        if (TryComp(uid, out OccluderComponent? occluder))
+        {
+            _occluders.SetEnabled(uid, true, occluder);
+            return;
+        }
+
+        if (!TryComp(uid, out FixturesComponent? fixtures) ||
+            !TryBuildPolygon(fixtures, out var polygon))
+        {
+            return;
+        }
+
+        occluder = AddComp<OccluderComponent>(uid);
+        _occluders.SetPolygon(uid, polygon, occluder);
+    }
+
+    /// <summary>
+    /// Uses the first solid physics fixture as the object's light-blocking outline.
+    /// Most anchored structures and machines have one fixture describing their footprint.
+    /// </summary>
+    private static bool TryBuildPolygon(FixturesComponent fixtures, out Vector2[] polygon)
+    {
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (!fixture.Hard)
+                continue;
+
+            switch (fixture.Shape)
+            {
+                case PolygonShape shape when shape.VertexCount >= 3:
+                    polygon = shape.Vertices;
+                    return true;
+
+                case PhysShapeAabb aabb:
+                {
+                    var bounds = aabb.LocalBounds;
+                    polygon =
+                    [
+                        bounds.BottomLeft,
+                        bounds.BottomRight,
+                        bounds.TopRight,
+                        bounds.TopLeft,
+                    ];
+                    return true;
+                }
+
+                case PhysShapeCircle circle:
+                {
+                    polygon = new Vector2[CircleSegments];
+                    for (var i = 0; i < CircleSegments; i++)
+                    {
+                        var angle = MathF.Tau * i / CircleSegments;
+                        polygon[i] = circle.Position +
+                                     new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * circle.Radius;
+                    }
+
+                    return true;
+                }
+            }
+        }
+
+        polygon = Array.Empty<Vector2>();
+        return false;
+    }
+}
