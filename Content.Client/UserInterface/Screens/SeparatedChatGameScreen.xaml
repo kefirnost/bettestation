@@ -28,7 +28,7 @@
                 <alerts:AlertsUI Name="Alerts"
                                  Access="Protected"
                                  Horizontal="True" />
-            </BoxContainer>oxContainer>
+            </BoxContainer>
         </LayoutContainer>
         <PanelContainer Name="SeparatedChatPanel" MinWidth="300">
             <PanelContainer.PanelOverride>
