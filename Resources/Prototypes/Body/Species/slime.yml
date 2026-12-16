@@ -228,34 +228,74 @@
 - type: entity
   parent: [ OrganBaseArmLeft, OrganSlimePersonExternal ]
   id: OrganSlimePersonArmLeft
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: l_arm
+      Female: l_arm_f
 
 - type: entity
   parent: [ OrganBaseArmRight, OrganSlimePersonExternal ]
   id: OrganSlimePersonArmRight
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: r_arm
+      Female: r_arm_f
 
 - type: entity
   parent: [ OrganBaseHandLeft, OrganSlimePersonExternal ]
   id: OrganSlimePersonHandLeft
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: l_hand
+      Female: l_hand_f
 
 - type: entity
   parent: [ OrganBaseHandRight, OrganSlimePersonExternal ]
   id: OrganSlimePersonHandRight
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: r_hand
+      Female: r_hand_f
 
 - type: entity
   parent: [ OrganBaseLegLeft, OrganSlimePersonExternal ]
   id: OrganSlimePersonLegLeft
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: l_leg
+      Female: l_leg_f
 
 - type: entity
   parent: [ OrganBaseLegRight, OrganSlimePersonExternal ]
   id: OrganSlimePersonLegRight
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: r_leg
+      Female: r_leg_f
 
 - type: entity
   parent: [ OrganBaseFootLeft, OrganSlimePersonExternal ]
   id: OrganSlimePersonFootLeft
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: l_foot
+      Female: l_foot_f
 
 - type: entity
   parent: [ OrganBaseFootRight, OrganSlimePersonExternal ]
   id: OrganSlimePersonFootRight
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Male: r_foot
+      Female: r_foot_f
 
 - type: entity
   parent: [ OrganBaseBrain, OrganSlimePersonInternal, OrganSlimePersonMetabolizer ]
