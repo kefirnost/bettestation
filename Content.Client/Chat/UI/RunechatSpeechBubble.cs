@@ -11,13 +11,15 @@ using Robust.Shared.Utility;
 namespace Content.Client.Chat.UI;
 
 /// <summary>
-/// SS13-style runechat: outlined pixel text floating over the speaker, colored by the speaker's name.
+/// SS13-style runechat: small, outlined text floating over the speaker, colored by the speaker's name.
 /// </summary>
 public sealed class RunechatSpeechBubble : SpeechBubble
 {
     private const float RunechatMaxWidth = 200;
     private static readonly TimeSpan FadeInTime = TimeSpan.FromSeconds(0.15);
     public static readonly Color LoocColor = Color.FromHex("#48d1cc");
+    public static readonly Color EmoteColor = Color.FromHex("#B8B8B8");
+    private const float EmoteOpacity = 0.9f;
 
     private TimeSpan _spawnTime;
     private IGameTiming? _timing;
@@ -60,11 +62,14 @@ public sealed class RunechatSpeechBubble : SpeechBubble
         string text;
         var color = GetNameColor(header);
         var loud = false;
+        var italic = false;
 
         switch (type)
         {
             case SpeechType.Emote:
                 text = "*" + FormattedMessage.RemoveMarkupPermissive(message.Message).Trim() + "*";
+                color = EmoteColor;
+                italic = true;
                 break;
             case SpeechType.Looc:
                 text = FormattedMessage.RemoveMarkupPermissive(message.Message);
@@ -88,10 +93,18 @@ public sealed class RunechatSpeechBubble : SpeechBubble
             type == SpeechType.Whisper,
             loud,
             cfg.GetCVar(CCVars.ChatRunechatFontSize),
-            cfg.GetCVar(CCVars.ChatRunechatOutlineScale));
+            cfg.GetCVar(CCVars.ChatRunechatOutlineScale),
+            italic);
     }
 
-    public static RichTextLabel CreateLabel(string text, Color color, bool whisper, bool loud, int fontSize, float outlineScale)
+    public static RichTextLabel CreateLabel(
+        string text,
+        Color color,
+        bool whisper,
+        bool loud,
+        int fontSize,
+        float outlineScale,
+        bool italic = false)
     {
         fontSize = Math.Clamp(fontSize, RunechatStyle.MinFontSize, RunechatStyle.MaxFontSize);
         var size = loud && !whisper ? RunechatStyle.GetLoudSize(fontSize) : fontSize;
@@ -107,7 +120,8 @@ public sealed class RunechatSpeechBubble : SpeechBubble
             OutlineThicknessOverride = outline,
             OutlineColorOverride = Color.Black,
             Margin = new Thickness(pad, pad, pad, pad + 2),
-            Stylesheet = RunechatStyle.GetStylesheet(whisper ? RunechatStyle.WhisperFontPath : RunechatStyle.FontPath, size),
+            Modulate = Color.White.WithAlpha(italic ? EmoteOpacity : 1f),
+            Stylesheet = RunechatStyle.GetStylesheet(whisper || italic ? RunechatStyle.WhisperFontPath : RunechatStyle.FontPath, size),
         };
         label.SetMessage(msg, tagsAllowed: null);
 

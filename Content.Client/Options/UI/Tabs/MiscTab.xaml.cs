@@ -92,7 +92,7 @@ public sealed partial class MiscTab : Control
             AddRunechatPreviewRow("normal", nameColor, false, false, fontSize, outline);
             AddRunechatPreviewRow("loud", nameColor, false, true, fontSize, outline);
             AddRunechatPreviewRow("whisper", nameColor, true, false, fontSize, outline);
-            AddRunechatPreviewRow("emote", nameColor, false, false, fontSize, outline);
+            AddRunechatPreviewRow("emote", RunechatSpeechBubble.EmoteColor, false, false, fontSize, outline, italic: true);
             AddRunechatPreviewRow("looc", RunechatSpeechBubble.LoocColor, false, false, fontSize, outline);
         }
 
@@ -101,10 +101,17 @@ public sealed partial class MiscTab : Control
         AddPopupPreviewRow("large", PopupType.LargeCaution, enabled, fontSize, outline);
     }
 
-    private void AddRunechatPreviewRow(string key, Color color, bool whisper, bool loud, int fontSize, float outline)
+    private void AddRunechatPreviewRow(
+        string key,
+        Color color,
+        bool whisper,
+        bool loud,
+        int fontSize,
+        float outline,
+        bool italic = false)
     {
         var text = Loc.GetString($"ui-options-runechat-preview-{key}-text");
-        AddPreviewRow(key, RunechatSpeechBubble.CreateLabel(text, color, whisper, loud, fontSize, outline));
+        AddPreviewRow(key, RunechatSpeechBubble.CreateLabel(text, color, whisper, loud, fontSize, outline, italic));
     }
 
     private void AddPopupPreviewRow(string key, PopupType type, bool runechat, int fontSize, float outline)

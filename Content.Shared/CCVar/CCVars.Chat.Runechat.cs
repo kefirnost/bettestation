@@ -14,7 +14,7 @@ public sealed partial class CCVars
     /// Point size of normal runechat text.
     /// </summary>
     public static readonly CVarDef<int> ChatRunechatFontSize =
-        CVarDef.Create("chat.runechat_font_size", 12, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("chat.runechat_font_size", 8, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Multiplier on the runechat text outline thickness.

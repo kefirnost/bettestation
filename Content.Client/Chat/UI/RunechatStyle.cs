@@ -7,11 +7,11 @@ namespace Content.Client.Chat.UI;
 
 public static class RunechatStyle
 {
-    public const string FontPath = "/Fonts/_ES/Grand9KPixelRegular.ttf";
-    public const string WhisperFontPath = "/Fonts/_ES/Wormtown9k-Small.ttf";
+    public const string FontPath = "/Fonts/NotoSans/NotoSans-Regular.ttf";
+    public const string WhisperFontPath = "/Fonts/NotoSans/NotoSans-Italic.ttf";
     public const int MinFontSize = 6;
-    public const int MaxFontSize = 24;
-    private const float DesignPixelsPerEm = 8f;
+    public const int MaxFontSize = 14;
+    private const float DesignPixelsPerEm = 16f;
 
     private static readonly Dictionary<(string, int), Font> Fonts = new();
     private static readonly Dictionary<(string, int), Stylesheet> Sheets = new();
