@@ -27,22 +27,14 @@ public sealed partial class AlertsUI : UIWidget
         set
         {
             _horizontal = value;
-            if (AlertContainer != null)
-                AlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
+            if (StatusAlertContainer != null)
+                StatusAlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
+            if (VitalsAlertContainer != null)
+                VitalsAlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
         }
     }
 
     private bool _horizontal;
-
-    /// <summary>
-    ///     When enabled, only alerts with a category are shown (health, stamina, breathing, etc.).
-    /// </summary>
-    public bool CategorizedAlertsOnly { get; set; }
-
-    /// <summary>
-    ///     When enabled, only alerts without a category are shown (individual status effects).
-    /// </summary>
-    public bool UncategorizedAlertsOnly { get; set; }
 
     public AlertsUI()
     {
@@ -55,27 +47,6 @@ public sealed partial class AlertsUI : UIWidget
         IReadOnlyDictionary<AlertKey,
         AlertState> alertStates)
     {
-        if (CategorizedAlertsOnly || UncategorizedAlertsOnly)
-        {
-            var filteredStates = new Dictionary<AlertKey, AlertState>();
-            foreach (var (alertKey, alertState) in alertStates)
-            {
-                if (!alertKey.AlertType.HasValue ||
-                    !alertsSystem.TryGet(alertKey.AlertType.Value, out var alert))
-                    continue;
-
-                if (CategorizedAlertsOnly && alert.Category is null)
-                    continue;
-
-                if (UncategorizedAlertsOnly && alert.Category is not null)
-                    continue;
-
-                filteredStates.Add(alertKey, alertState);
-            }
-
-            alertStates = filteredStates;
-        }
-
         // remove any controls with keys no longer present
         if (SyncRemoveControls(alertStates))
             return;
@@ -92,6 +63,8 @@ public sealed partial class AlertsUI : UIWidget
         foreach (var alertControl in _alertControls.Values)
         {
             alertControl.OnPressed -= AlertControlPressed;
+            StatusAlertContainer.Children.Remove(alertControl);
+            VitalsAlertContainer.Children.Remove(alertControl);
             alertControl.Dispose();
         }
 
@@ -114,7 +87,8 @@ public sealed partial class AlertsUI : UIWidget
             _alertControls.Remove(alertKeyToRemove, out var control);
             if (control == null)
                 return true;
-            AlertContainer.Children.Remove(control);
+            StatusAlertContainer.Children.Remove(control);
+            VitalsAlertContainer.Children.Remove(control);
         }
 
         return false;
@@ -139,6 +113,10 @@ public sealed partial class AlertsUI : UIWidget
                 continue;
             }
 
+            var alertContainer = newAlert.Category is null
+                ? StatusAlertContainer
+                : VitalsAlertContainer;
+
             if (_alertControls.TryGetValue(newAlert.AlertKey, out var existingAlertControl) &&
                 existingAlertControl.Alert.ID == newAlert.ID)
             {
@@ -150,7 +128,10 @@ public sealed partial class AlertsUI : UIWidget
             else
             {
                 if (existingAlertControl != null)
-                    AlertContainer.Children.Remove(existingAlertControl);
+                {
+                    StatusAlertContainer.Children.Remove(existingAlertControl);
+                    VitalsAlertContainer.Children.Remove(existingAlertControl);
+                }
 
                 // this is a new alert + alert key or just a different alert with the same
                 // key, create the control and add it in the appropriate order
@@ -160,24 +141,24 @@ public sealed partial class AlertsUI : UIWidget
                 if (alertOrderPrototype != null)
                 {
                     var added = false;
-                    foreach (var alertControl in AlertContainer.Children)
+                    foreach (var alertControl in alertContainer.Children)
                     {
                         if (alertOrderPrototype.Compare(newAlert, ((AlertControl) alertControl).Alert) >= 0)
                             continue;
 
                         var idx = alertControl.GetPositionInParent();
-                        AlertContainer.Children.Add(newAlertControl);
+                        alertContainer.Children.Add(newAlertControl);
                         newAlertControl.SetPositionInParent(idx);
                         added = true;
                         break;
                     }
 
                     if (!added)
-                        AlertContainer.Children.Add(newAlertControl);
+                        alertContainer.Children.Add(newAlertControl);
                 }
                 else
                 {
-                    AlertContainer.Children.Add(newAlertControl);
+                    alertContainer.Children.Add(newAlertControl);
                 }
 
                 _alertControls[newAlert.AlertKey] = newAlertControl;
