@@ -28,7 +28,7 @@ public sealed partial class AlertsUI : UIWidget
         {
             _horizontal = value;
             if (AlertContainer != null)
-                AlertContainer.Orientation = value ? LayoutOrientation.Horizontal : LayoutOrientation.Vertical;
+                AlertContainer.Orientation = value ? BoxContainer.LayoutOrientation.Horizontal : BoxContainer.LayoutOrientation.Vertical;
         }
     }
 
