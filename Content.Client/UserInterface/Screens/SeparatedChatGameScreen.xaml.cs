@@ -27,23 +27,12 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
         SetAnchorAndMarginPreset(Ghost, LayoutPreset.BottomWide, margin: 80);
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
         SetAnchorAndMarginPreset(Alerts, LayoutPreset.TopRight, margin: 10);
-        UpdateAlertsPosition();
-        SeparatedChatPanel.OnResized += UpdateAlertsPosition;
 
         ScreenContainer.OnSplitResizeFinished += () =>
-        {
             OnChatResized?.Invoke(new Vector2(ScreenContainer.SplitFraction, 0));
-            UpdateAlertsPosition();
-        };
 
         ViewportContainer.OnResized += ResizeActionContainer;
 
-    }
-
-    private void UpdateAlertsPosition()
-    {
-        // Alerts are a screen-level overlay, so keep them just left of the chat panel.
-        SetMarginRight(Alerts, SeparatedChatPanel.Size.X + 10);
     }
 
     private void ResizeActionContainer()
