@@ -23,12 +23,12 @@ public sealed partial class AnchoredOccluderSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TransformComponent, ComponentStartup>(OnTransformStartup);
+        SubscribeLocalEvent<TransformComponent, TransformStartupEvent>(OnTransformStartup);
         SubscribeLocalEvent<TransformComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
         SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
     }
 
-    private void OnTransformStartup(EntityUid uid, TransformComponent component, ComponentStartup args)
+    private void OnTransformStartup(EntityUid uid, TransformComponent component, ref TransformStartupEvent args)
     {
         UpdateOccluder(uid, component.Anchored);
     }
