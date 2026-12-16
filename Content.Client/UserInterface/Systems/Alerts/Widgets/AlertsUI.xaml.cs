@@ -18,6 +18,32 @@ public sealed partial class AlertsUI : UIWidget
     private readonly Dictionary<AlertKey, AlertControl> _alertControls = new();
     private readonly ISawmill _sawmill;
 
+    /// <summary>
+    ///     Lays alerts out horizontally when this widget is used in the top HUD strip.
+    /// </summary>
+    public bool Horizontal
+    {
+        get => _horizontal;
+        set
+        {
+            _horizontal = value;
+            if (AlertContainer != null)
+                AlertContainer.Orientation = value ? LayoutOrientation.Horizontal : LayoutOrientation.Vertical;
+        }
+    }
+
+    private bool _horizontal;
+
+    /// <summary>
+    ///     When enabled, only alerts with a category are shown (health, stamina, breathing, etc.).
+    /// </summary>
+    public bool CategorizedAlertsOnly { get; set; }
+
+    /// <summary>
+    ///     When enabled, only alerts without a category are shown (individual status effects).
+    /// </summary>
+    public bool UncategorizedAlertsOnly { get; set; }
+
     public AlertsUI()
     {
         _sawmill = Logger.GetSawmill("alert");
@@ -29,6 +55,27 @@ public sealed partial class AlertsUI : UIWidget
         IReadOnlyDictionary<AlertKey,
         AlertState> alertStates)
     {
+        if (CategorizedAlertsOnly || UncategorizedAlertsOnly)
+        {
+            var filteredStates = new Dictionary<AlertKey, AlertState>();
+            foreach (var (alertKey, alertState) in alertStates)
+            {
+                if (!alertKey.AlertType.HasValue ||
+                    !alertsSystem.TryGet(alertKey.AlertType.Value, out var alert))
+                    continue;
+
+                if (CategorizedAlertsOnly && alert.Category is null)
+                    continue;
+
+                if (UncategorizedAlertsOnly && alert.Category is not null)
+                    continue;
+
+                filteredStates.Add(alertKey, alertState);
+            }
+
+            alertStates = filteredStates;
+        }
+
         // remove any controls with keys no longer present
         if (SyncRemoveControls(alertStates))
             return;
