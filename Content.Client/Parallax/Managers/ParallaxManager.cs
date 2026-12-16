@@ -27,7 +27,9 @@ public sealed partial class ParallaxManager : IParallaxManager
 
     public ParallaxLayerPrepared[] GetParallaxLayers(string name)
     {
-        if (_configurationManager.GetCVar(CCVars.ParallaxLowQuality))
+        // Use unscaled LQ layers on low-resolution viewports to avoid subpixel artifacts.
+        if (_configurationManager.GetCVar(CCVars.ParallaxLowQuality)
+            || !_configurationManager.GetCVar(CCVars.ViewportScaleRender))
         {
             return !_parallaxesLQ.TryGetValue(name, out var lq) ? Array.Empty<ParallaxLayerPrepared>() : lq;
         }
