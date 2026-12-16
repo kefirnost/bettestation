@@ -26,10 +26,12 @@
             </BoxContainer>
             <BoxContainer Name="TopAlertsContainer" Orientation="Horizontal" SeparationOverride="8">
                 <alerts:AlertsUI Name="StatusAlerts"
+                                 MinSize="0 0"
                                  Access="Protected"
                                  Horizontal="True"
                                  UncategorizedAlertsOnly="True" />
                 <alerts:AlertsUI Name="VitalsAlerts"
+                                 MinSize="0 0"
                                  Access="Protected"
                                  Horizontal="True"
                                  CategorizedAlertsOnly="True" />
