@@ -311,38 +311,18 @@
 - type: entity
   parent: [ OrganBaseArmLeft, OrganVulpkaninExternal ]
   id: OrganVulpkaninArmLeft
-  components:
-  - type: VisualOrgan
-    sexStateOverrides:
-      Male: l_arm
-      Female: l_arm_f
 
 - type: entity
   parent: [ OrganBaseArmRight, OrganVulpkaninExternal ]
   id: OrganVulpkaninArmRight
-  components:
-  - type: VisualOrgan
-    sexStateOverrides:
-      Male: r_arm
-      Female: r_arm_f
 
 - type: entity
   parent: [ OrganBaseHandLeft, OrganVulpkaninExternal ]
   id: OrganVulpkaninHandLeft
-  components:
-  - type: VisualOrgan
-    sexStateOverrides:
-      Male: l_hand
-      Female: l_hand_f
 
 - type: entity
   parent: [ OrganBaseHandRight, OrganVulpkaninExternal ]
   id: OrganVulpkaninHandRight
-  components:
-  - type: VisualOrgan
-    sexStateOverrides:
-      Male: r_hand
-      Female: r_hand_f
 
 - type: entity
   parent: [ OrganBaseLegLeft, OrganVulpkaninExternal ]
