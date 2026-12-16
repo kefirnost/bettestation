@@ -18,6 +18,7 @@ public sealed partial class AnchoredOccluderSystem : EntitySystem
     private readonly Dictionary<EntityUid, bool> _previousEnabled = new();
 
     [Dependency] private OccluderSystem _occluders = default!;
+    [Dependency] private SharedPointLightSystem _pointLights = default!;
 
     public override void Initialize()
     {
@@ -50,7 +51,8 @@ public sealed partial class AnchoredOccluderSystem : EntitySystem
             return;
         }
 
-        var hasLight = TryComp(uid, out SharedPointLightComponent? pointLight);
+        SharedPointLightComponent? pointLight = null;
+        var hasLight = _pointLights.ResolveLight(uid, ref pointLight);
 
         // A point light embedded in its own occluder is rejected by the engine.
         // Keep the occluder enabled only when the light's local origin is outside
