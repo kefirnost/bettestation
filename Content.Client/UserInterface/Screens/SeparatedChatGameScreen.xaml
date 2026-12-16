@@ -24,10 +24,7 @@
                 <actions:ActionsBar Name="Actions" Access="Protected" />
                 <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
             </BoxContainer>
-            <BoxContainer Name="TopAlertsContainer" Orientation="Horizontal" SeparationOverride="8">
-                <alerts:AlertsUI Name="Alerts"
-                                 Access="Protected" />
-            </BoxContainer>
+            <alerts:AlertsUI Name="Alerts" Access="Protected" />
         </LayoutContainer>
         <PanelContainer Name="SeparatedChatPanel" MinWidth="300">
             <PanelContainer.PanelOverride>
