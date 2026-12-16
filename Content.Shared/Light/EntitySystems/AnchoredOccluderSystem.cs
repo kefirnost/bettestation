@@ -3,6 +3,7 @@ using System.Numerics;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
+using Content.Shared.Physics;
 
 namespace Content.Shared.Light.EntitySystems;
 
@@ -123,14 +124,16 @@ public sealed partial class AnchoredOccluderSystem : EntitySystem
     }
 
     /// <summary>
-    /// Uses the first solid physics fixture as the object's light-blocking outline.
-    /// Most anchored structures and machines have one fixture describing their footprint.
+    /// Uses the first hard fixture explicitly marked as opaque by its collision layer.
+    /// Low obstacles, tables and walk-under objects do not use the Opaque collision group.
     /// </summary>
     private static bool TryBuildPolygon(FixturesComponent fixtures, out Vector2[] polygon)
     {
         foreach (var fixture in fixtures.Fixtures.Values)
         {
-            if (!fixture.Hard)
+            // Hard only means the fixture blocks movement. It does not mean it blocks light:
+            // tables, railings and other low obstacles can have hard fixtures too.
+            if (!fixture.Hard || (fixture.CollisionLayer & (int) CollisionGroup.Opaque) == 0)
                 continue;
 
             switch (fixture.Shape)
