@@ -49,7 +49,8 @@ public static class RunechatStyle
 
     public static int GetLoudSize(int fontSize)
     {
-        return ScaleSize(18, fontSize);
+        // Keep shouting visibly emphasized without making it overpower normal speech.
+        return ScaleSize(14, fontSize);
     }
 
     public static float GetOutline(int pointSize, float scale)
