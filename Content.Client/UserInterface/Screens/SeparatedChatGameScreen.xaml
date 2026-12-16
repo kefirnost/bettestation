@@ -24,7 +24,6 @@
                 <actions:ActionsBar Name="Actions" Access="Protected" />
                 <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
             </BoxContainer>
-            <alerts:AlertsUI Name="Alerts" Access="Protected" />
         </LayoutContainer>
         <PanelContainer Name="SeparatedChatPanel" MinWidth="300">
             <PanelContainer.PanelOverride>
@@ -37,4 +36,5 @@
             </BoxContainer>
         </PanelContainer>
     </SplitContainer>
+    <alerts:AlertsUI Name="Alerts" Access="Protected" />
 </screens:SeparatedChatGameScreen>
