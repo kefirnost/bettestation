@@ -11,7 +11,7 @@ namespace Content.Shared.Light.EntitySystems;
 /// RobustToolbox's point-light shadow renderer uses OccluderComponent polygons,
 /// not physics fixtures directly, so anchored structures need a matching occluder.
 /// </summary>
-public sealed class AnchoredOccluderSystem : EntitySystem
+public sealed partial class AnchoredOccluderSystem : EntitySystem
 {
     private const int CircleSegments = PhysicsConstants.MaxPolygonVertices;
 
@@ -47,10 +47,10 @@ public sealed class AnchoredOccluderSystem : EntitySystem
     {
         if (!anchored)
         {
-            if (TryComp(uid, out OccluderComponent? existing))
+            if (TryComp(uid, out OccluderComponent? unanchoredOccluder))
             {
-                _previousEnabled.TryAdd(uid, existing.Enabled);
-                _occluders.SetEnabled(uid, false, existing);
+                _previousEnabled.TryAdd(uid, unanchoredOccluder.Enabled);
+                _occluders.SetEnabled(uid, false, unanchoredOccluder);
             }
 
             return;
