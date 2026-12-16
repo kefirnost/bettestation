@@ -6,35 +6,95 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
-      slowness: 0.998046875
-      scale: "1, 1"
+        path: "/Textures/EphemeralSpace/Parallaxes/layer1.png"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer2.png"
       slowness: 0.996625
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer3.png"
       slowness: 0.989375
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer4.png"
       slowness: 0.987265625
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer5.png"
       slowness: 0.984352
+      scale: "0.5, 0.5"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
+      slowness: 0.980298
+      scale: "0.5, 0.5"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
+      slowness: 0.998046875
+      scale: "0.7, 0.7"
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_large.png"
+      slowness: 0.97
+      scale: "0.45, 0.45"
+      scrolling: "0.02, 0.0"
+      worldHomePosition: "0.0, -100"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_small.png"
+      slowness: 0.95
+      scale: "0.50, 0.50"
+      scrolling: "-0.02, 0.0"
+      worldHomePosition: "0.0, 100"
+  # LQ layers are left unscaled for low-resolution viewport rendering.
   layersLQ:
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: ""
-        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
-      slowness: 0.875
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer1.png"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer2.png"
+      slowness: 0.996625
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer3.png"
+      slowness: 0.989375
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer4.png"
+      slowness: 0.987265625
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer5.png"
+      slowness: 0.984352
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
+      slowness: 0.980298
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
+      scale: "0.7, 0.7"
+      slowness: 0.998046875
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_large.png"
+      slowness: 0.97
+      scrolling: "0.02, 0.0"
+      worldHomePosition: "0.0, -100"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_small.png"
+      slowness: 0.95
+      scrolling: "-0.02, 0.0"
+      worldHomePosition: "0.0, 100"
   layersLQUseHQ: false
 
 # Because hyperspace and the menu need their own.
@@ -43,34 +103,56 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
+        path: "/Textures/EphemeralSpace/Parallaxes/layer1.png"
       slowness: 0.5
-      scale: "3, 3"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer2.png"
       slowness: 0.25
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizards_star_slower"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer3.png"
       slowness: 0.15
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer4.png"
       slowness: 0.375
+      scale: "0.5, 0.5"
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer5.png"
       slowness: 0.125
+      scale: "0.5, 0.5"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
+      slowness: 0.100
+      scale: "0.5, 0.5"
   layersLQ:
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: ""
-        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer1.png"
       slowness: 0.5
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer2.png"
+      slowness: 0.25
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer3.png"
+      slowness: 0.15
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer4.png"
+      slowness: 0.375
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer5.png"
+      slowness: 0.125
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
+      slowness: 0.100
   layersLQUseHQ: false
-

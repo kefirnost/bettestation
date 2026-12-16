@@ -4,8 +4,8 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
-    // SS13 uses #8589fa but it can come off as more harsh so we muted it a bit more.
-    public const string DefaultSpaceLightColor = "#8487db";
+    // Neutral gray ambient space light, slightly dimmer than the original blue tint.
+    public const string DefaultSpaceLightColor = "#7C7C7C";
 
     /// <summary>
     /// Default space light color, in sRGB hex.
