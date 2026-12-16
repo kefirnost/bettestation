@@ -17,7 +17,27 @@ public sealed partial class AlertsUIController : UIController, IOnStateEntered<G
 
     [UISystemDependency] private readonly ClientAlertsSystem? _alertsSystem = default;
 
-    private AlertsUI? UI => UIManager.GetActiveUIWidgetOrNull<AlertsUI>();
+    private IEnumerable<AlertsUI> GetAlertsUIs()
+    {
+        var screen = UIManager.ActiveScreen;
+        if (screen is null)
+            yield break;
+
+        var vitals = screen.FindControl<AlertsUI>("VitalsAlerts");
+        var statuses = screen.FindControl<AlertsUI>("StatusAlerts");
+
+        if (vitals is not null || statuses is not null)
+        {
+            if (statuses is not null)
+                yield return statuses;
+            if (vitals is not null)
+                yield return vitals;
+            yield break;
+        }
+
+        if (UIManager.GetActiveUIWidgetOrNull<AlertsUI>() is { } alerts)
+            yield return alerts;
+    }
 
     public override void Initialize()
     {
@@ -30,15 +50,13 @@ public sealed partial class AlertsUIController : UIController, IOnStateEntered<G
 
     private void OnScreenUnload()
     {
-        var widget = UI;
-        if (widget != null)
+        foreach (var widget in GetAlertsUIs())
             widget.AlertPressed -= OnAlertPressed;
     }
 
     private void OnScreenLoad()
     {
-        var widget = UI;
-        if (widget != null)
+        foreach (var widget in GetAlertsUIs())
             widget.AlertPressed += OnAlertPressed;
 
         SyncAlerts();
@@ -51,15 +69,17 @@ public sealed partial class AlertsUIController : UIController, IOnStateEntered<G
 
     private void SystemOnClearAlerts(object? sender, EventArgs e)
     {
-        UI?.ClearAllControls();
+        foreach (var widget in GetAlertsUIs())
+            widget.ClearAllControls();
     }
 
     private void SystemOnSyncAlerts(object? sender, IReadOnlyDictionary<AlertKey, AlertState> e)
     {
-        if (sender is ClientAlertsSystem system)
-        {
-            UI?.SyncControls(system, system.AlertOrder, e);
-        }
+        if (sender is not ClientAlertsSystem system)
+            return;
+
+        foreach (var widget in GetAlertsUIs())
+            widget.SyncControls(system, system.AlertOrder, e);
     }
 
     public void OnSystemLoaded(ClientAlertsSystem system)
@@ -83,11 +103,11 @@ public sealed partial class AlertsUIController : UIController, IOnStateEntered<G
 
     public void SyncAlerts()
     {
-        var alerts = _alertsSystem?.ActiveAlerts;
-        if (alerts != null)
-        {
-            SystemOnSyncAlerts(_alertsSystem, alerts);
-        }
+        if (_alertsSystem?.ActiveAlerts is not { } alerts)
+            return;
+
+        foreach (var widget in GetAlertsUIs())
+            widget.SyncControls(_alertsSystem, _alertsSystem.AlertOrder, alerts);
     }
 
     public void UpdateAlertSpriteEntity(EntityUid spriteViewEnt, AlertPrototype alert)
