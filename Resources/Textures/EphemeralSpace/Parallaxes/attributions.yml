@@ -1,0 +1,14 @@
+- files: ["planet.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "by Adipemdragon for tgstation, taken at commit 3839e860a7f3102b1488285d3319f61bbfe1fa51 from parallax.dmi"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["debris_large.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Drawn by Southbridge for Amber Station"
+  source: "https://github.com/space-wizards/space-station-14/pull/36335"
+
+- files: ["debris_small.png"]
+  license: "CC-BY-NC-SA-4.0"
+  copyright: "Drawn by Southbridge"
+  source: "https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Parallaxes/debris_small.png"

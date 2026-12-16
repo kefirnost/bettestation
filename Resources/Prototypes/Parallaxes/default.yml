@@ -32,6 +32,26 @@
         path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
       slowness: 0.980298
       scale: "0.5, 0.5"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
+      slowness: 0.998046875
+      scale: "1, 1"
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_large.png"
+      slowness: 0.97
+      scale: "0.45, 0.45"
+      scrolling: "0.02, 0.0"
+      worldHomePosition: "0.0, -100"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_small.png"
+      slowness: 0.95
+      scale: "0.50, 0.50"
+      scrolling: "-0.02, 0.0"
+      worldHomePosition: "0.0, 100"
   # LQ layers are left unscaled for low-resolution viewport rendering.
   layersLQ:
     - texture:
@@ -57,6 +77,23 @@
         !type:ImageParallaxTextureSource
         path: "/Textures/EphemeralSpace/Parallaxes/layer6.png"
       slowness: 0.980298
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/planet.png"
+      slowness: 0.998046875
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_large.png"
+      slowness: 0.97
+      scrolling: "0.02, 0.0"
+      worldHomePosition: "0.0, -100"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/EphemeralSpace/Parallaxes/debris_small.png"
+      slowness: 0.95
+      scrolling: "-0.02, 0.0"
+      worldHomePosition: "0.0, 100"
   layersLQUseHQ: false
 
 # Because hyperspace and the menu need their own.
