@@ -44,8 +44,8 @@ public sealed partial class PopupUIController
 
         fontSize = Math.Clamp(fontSize, RunechatStyle.MinFontSize, RunechatStyle.MaxFontSize);
         // Keep popups compact and their outline lighter than speech bubbles.
-        const float popupScale = 0.9f;
-        const float popupOutlineScale = 0.55f;
+        const float popupScale = 0.85f;
+        const float popupOutlineScale = 0.25f;
         var size = Math.Max(1, (int) MathF.Round(RunechatStyle.ScaleSize(baseSize, fontSize) * popupScale));
         var outline = RunechatStyle.GetOutline(size, outlineScale * popupOutlineScale);
         return (RunechatStyle.GetFont(RunechatStyle.FontPath, size), color, outline);
