@@ -7,7 +7,7 @@ namespace Content.Client.Chat.UI;
 
 public static class RunechatStyle
 {
-    public const string FontPath = "/Fonts/ComicBars.ttf";
+    public const string FontPath = "/Fonts/ComicBars.woff2";
     public const string WhisperFontPath = FontPath;
     public const int MinFontSize = 6;
     public const int MaxFontSize = 14;
