@@ -186,7 +186,7 @@
         Slash: 0.90
         Piercing: 0.95
         Heat: 0.90
-        Radiation: 0.75
+        Radiation: 0.2
   - type: ToggleableClothing
     slot: head
     verbText: toggle-clothing-verb-helmet
