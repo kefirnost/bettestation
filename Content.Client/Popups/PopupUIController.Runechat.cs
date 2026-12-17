@@ -43,7 +43,9 @@ public sealed partial class PopupUIController
         }
 
         fontSize = Math.Clamp(fontSize, RunechatStyle.MinFontSize, RunechatStyle.MaxFontSize);
-        var size = RunechatStyle.ScaleSize(baseSize, fontSize);
+        // Keep screen-space popups slightly smaller so overlapping outlines do not overpower the text.
+        const float popupScale = 0.9f;
+        var size = Math.Max(1, (int) MathF.Round(RunechatStyle.ScaleSize(baseSize, fontSize) * popupScale));
         return (RunechatStyle.GetFont(RunechatStyle.FontPath, size), color, 2f * size / baseSize * outlineScale);
     }
 }
