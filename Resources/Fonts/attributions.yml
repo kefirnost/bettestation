@@ -3,7 +3,7 @@
   copyright: "Copyright 2013, 2022 Google Inc. All Rights Reserved."
   source: "https://fonts.google.com/noto/specimen/Noto+Emoji"
 
-- files: ["ComicBars.woff2"]
+- files: ["ComicBars.ttf"]
   license: "All rights reserved; redistribution in bettestation is authorized by the author."
   copyright: "Copyright (c) kefirnost. Authorship and permission confirmed by the repository maintainer."
-  source: "Author-provided ComicBars.ttf (Latin + Cyrillic subset, WOFF2-compressed); https://shriftik.ru/fonts/comicbars-regular-v001-000-0ff2f6c4-archive"
+  source: "Author-provided ComicBars.ttf (Latin + Russian Cyrillic subset); https://shriftik.ru/fonts/comicbars-regular-v001-000-0ff2f6c4-archive"
