@@ -7,8 +7,8 @@ namespace Content.Client.Chat.UI;
 
 public static class RunechatStyle
 {
-    public const string FontPath = "/Fonts/NotoSans/NotoSans-Regular.ttf";
-    public const string WhisperFontPath = "/Fonts/NotoSans/NotoSans-Italic.ttf";
+    public const string FontPath = "/Fonts/ComicBars.ttf";
+    public const string WhisperFontPath = FontPath;
     public const int MinFontSize = 6;
     public const int MaxFontSize = 14;
     private const float DesignPixelsPerEm = 16f;
