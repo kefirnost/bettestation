@@ -18,6 +18,13 @@
                 <CheckBox Name="ShowLoocAboveHeadCheckBox" Text="{Loc 'ui-options-show-looc-on-head'}" />
                 <CheckBox Name="FancySpeechBubblesCheckBox" Text="{Loc 'ui-options-fancy-speech'}" />
                 <CheckBox Name="FancyNameBackgroundsCheckBox" Text="{Loc 'ui-options-fancy-name-background'}" />
+                <CheckBox Name="RunechatCheckBox" Text="{Loc 'ui-options-runechat'}" />
+                <ui:OptionSlider Name="RunechatFontSizeSlider" Title="{Loc 'ui-options-runechat-font-size'}" />
+                <ui:OptionSlider Name="RunechatOutlineSlider" Title="{Loc 'ui-options-runechat-outline'}" />
+                <Label Text="{Loc 'ui-options-runechat-preview'}" Margin="0 4 0 0" />
+                <PanelContainer Name="RunechatPreviewPanel" Margin="0 4 0 8">
+                    <BoxContainer Name="RunechatPreview" Orientation="Vertical" Margin="8" />
+                </PanelContainer>
                 <Label Text="{Loc 'ui-options-general-cursor'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="ShowHeldItemCheckBox" Text="{Loc 'ui-options-show-held-item'}" />
