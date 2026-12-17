@@ -107,7 +107,9 @@ public sealed class RunechatSpeechBubble : SpeechBubble
         bool italic = false)
     {
         fontSize = Math.Clamp(fontSize, RunechatStyle.MinFontSize, RunechatStyle.MaxFontSize);
-        var size = loud && !whisper ? RunechatStyle.GetLoudSize(fontSize) : fontSize;
+        var size = whisper
+            ? RunechatStyle.GetWhisperSize(fontSize)
+            : loud ? RunechatStyle.GetLoudSize(fontSize) : fontSize;
 
         var msg = new FormattedMessage();
         msg.AddMarkupPermissive($"[color={color.ToHex()}]{FormattedMessage.EscapeText(text.Trim())}[/color]");
