@@ -102,7 +102,7 @@
     modifiers:
       coefficients:
         Heat: 0.90
-        Radiation: 0.75
+        Radiation: 1.0
   - type: PointLight
     radius: 5
     energy: 2
