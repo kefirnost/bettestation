@@ -373,7 +373,7 @@
         Slash: 0.8
         Piercing: 0.8
         Heat: 0.4
-        Radiation: 0.25
+        Radiation: 0.6
         Caustic: 0.7
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -445,7 +445,7 @@
         Slash: 0.8
         Piercing: 0.9
         Heat: 0.3
-        Radiation: 0.1
+        Radiation: 0.6
         Caustic: 0.2
   - type: ExplosionResistance
     damageCoefficient: 0.1
