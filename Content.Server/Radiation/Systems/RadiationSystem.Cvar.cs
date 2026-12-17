@@ -9,6 +9,8 @@ public partial class RadiationSystem
     public float GridcastUpdateRate { get; private set; }
     public bool GridcastSimplifiedSameGrid { get; private set; }
     public float GridcastMaxDistance { get; private set; }
+    public float SpaceIntensity { get; private set; }
+
 
     private void SubscribeCvars()
     {
@@ -16,5 +18,6 @@ public partial class RadiationSystem
         Subs.CVar(_cfg, CCVars.RadiationGridcastUpdateRate, updateRate => GridcastUpdateRate = updateRate, true);
         Subs.CVar(_cfg, CCVars.RadiationGridcastSimplifiedSameGrid, simplifiedSameGrid => GridcastSimplifiedSameGrid = simplifiedSameGrid, true);
         Subs.CVar(_cfg, CCVars.RadiationGridcastMaxDistance, maxDistance => GridcastMaxDistance = maxDistance, true);
+        Subs.CVar(_cfg, CCVars.RadiationSpaceIntensity, intensity => SpaceIntensity = intensity, true);
     }
 }
