@@ -16,11 +16,12 @@ namespace Content.Server.Radiation.Systems;
 /// Grid membership is used as the space check so decompression inside a station or shuttle
 /// does not expose occupants to this background radiation.
 /// </summary>
-public sealed class SpaceRadiationSystem : EntitySystem
+public sealed partial class SpaceRadiationSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
 
+    private static readonly ProtoId<DamageTypePrototype> RadiationDamageTypeId = "Radiation";
     private DamageTypePrototype _radiationType = default!;
     private float _damagePerSecond = 20f;
     private float _accumulator;
@@ -29,7 +30,7 @@ public sealed class SpaceRadiationSystem : EntitySystem
     {
         base.Initialize();
 
-        _radiationType = ProtoMan.Index<DamageTypePrototype>("Radiation");
+        _radiationType = ProtoMan.Index(RadiationDamageTypeId);
         Subs.CVar(_cfg, CCVars.RadiationSpaceDamagePerSecond, value => _damagePerSecond = value, true);
     }
 
