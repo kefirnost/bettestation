@@ -62,7 +62,7 @@
         Piercing: 0.9
         Shock: 0.8
         Caustic: 0.5
-        Radiation: 0.2
+        Radiation: 0.25
   - type: ClothingSpeedModifier
     walkModifier: 0.7
     sprintModifier: 0.7
@@ -232,6 +232,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.25
         Blunt: 0.6
         Slash: 0.6
         Piercing: 0.6
@@ -265,6 +266,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.25
         Blunt: 0.8
         Slash: 0.8
         Piercing: 0.7
@@ -294,6 +296,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.25
         Blunt: 0.4
         Slash: 0.5
         Piercing: 0.6
@@ -329,7 +332,7 @@
         Slash: 0.8
         Piercing: 0.6
         Heat: 0.5
-        Radiation: 0.5
+        Radiation: 0.25
         Caustic: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -370,7 +373,7 @@
         Slash: 0.8
         Piercing: 0.8
         Heat: 0.4
-        Radiation: 0.0
+        Radiation: 0.25
         Caustic: 0.7
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -403,6 +406,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Caustic: 0.1
   - type: ZombificationResistance
     zombificationResistanceCoefficient: 0.4
@@ -490,7 +494,7 @@
         Slash: 0.5
         Piercing: 0.5
         Heat: 0.8
-        Radiation: 0.5
+        Radiation: 0.25
         Caustic: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -774,6 +778,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Blunt: 0.95
         Slash: 0.95
         Piercing: 1
@@ -807,6 +812,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Blunt: 0.8
         Slash: 0.8
         Piercing: 0.9
@@ -844,6 +850,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Blunt: 0.7
         Slash: 0.8
         Piercing: 0.85
@@ -1091,6 +1098,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
@@ -1141,6 +1149,7 @@
   - type: Armor
     modifiers:
       coefficients:
+        Radiation: 0.75
         Blunt: 0.85
         Slash: 0.9
         Piercing: 0.85
