@@ -4,6 +4,8 @@
   id: MedkitRadiationFilled
   suffix: Filled
   components:
+  - type: Storage
+    maxItemSize: Normal
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:NestedSelector
