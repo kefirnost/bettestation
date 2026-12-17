@@ -20,5 +20,5 @@ public sealed partial class CCVars
     /// Multiplier on the runechat text outline thickness.
     /// </summary>
     public static readonly CVarDef<float> ChatRunechatOutlineScale =
-        CVarDef.Create("chat.runechat_outline_scale", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("chat.runechat_outline_scale", 2f, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
