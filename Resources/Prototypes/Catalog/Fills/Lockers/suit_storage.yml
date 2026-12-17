@@ -7,8 +7,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVA
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVA
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVA
@@ -27,8 +32,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVAAlternate
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVAAlternate
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVAAlternate
@@ -47,8 +57,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVAEmergency
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVAEmergency
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVAEmergency
@@ -66,8 +81,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVAPrisoner
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVAPrisoner
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVAPrisoner
@@ -86,8 +106,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVASyndicate
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVASyndicate
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVASyndicate
@@ -106,8 +131,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVAPirate
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVAPirate
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVAPirate
@@ -125,8 +155,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageEVANTSRA
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageEVANTSRA
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageEVANTSRA
@@ -146,8 +181,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillEngineerHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillEngineerHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Engineering"]]
 
@@ -159,8 +199,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillAtmosphericsHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillAtmosphericsHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Atmospherics"]]
 
@@ -172,8 +217,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageSecurity
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageSecurity
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Security"]]
 
@@ -193,8 +243,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillChiefEngineerHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillChiefEngineerHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["ChiefEngineer"]]
 
@@ -206,8 +261,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillChiefMedicalOfficerHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillChiefMedicalOfficerHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [ [ "ChiefMedicalOfficer" ] ]
 
@@ -219,8 +279,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillResearchDirectorHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillResearchDirectorHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [ [ "ResearchDirector" ] ]
 
@@ -232,8 +297,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillHeadOfSecurityHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillHeadOfSecurityHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["HeadOfSecurity"]]
 
@@ -245,8 +315,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillLockerWardenHarduit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillLockerWardenHarduit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Armory"]]
 
@@ -258,8 +333,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillCaptainHardsuit
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillCaptainHardsuit
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Captain"]]
 
@@ -271,8 +351,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSalvageSpecialistHardsuitSpatio
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSalvageSpecialistHardsuitSpatio
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
   - type: AccessReader
     access: [["Salvage"]]
 
@@ -284,8 +369,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageSyndie
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageSyndie
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageSyndie
@@ -304,8 +394,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStoragePirateCap
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStoragePirateCap
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStoragePirateCap
@@ -323,8 +418,13 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillSuitStorageWizard
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: FillSuitStorageWizard
+        - !type:NestedSelector
+          tableId: FillRadiationLockerAid
+          prob: 0.55
 
 - type: entityTable
   id: FillSuitStorageWizard
