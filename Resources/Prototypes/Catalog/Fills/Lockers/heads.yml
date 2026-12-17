@@ -159,6 +159,9 @@
   id: LockerFillChiefEngineerNoHardsuit
   table: !type:AllSelector
     children:
+    - !type:NestedSelector
+      tableId: FillRadiationLockerAid
+      prob: 0.55
     - id: AccessConfigurator
     - id: BoxEncryptionKeyEngineering
     - id: CigarCase

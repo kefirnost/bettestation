@@ -303,6 +303,10 @@
   - type: PressureProtection
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.2
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCarp
   - type: StaticPrice

@@ -1,0 +1,29 @@
+# Rare radiation countermeasures for emergency, engineering, and suit-storage lockers.
+- type: entity
+  parent: MedkitRadiation
+  id: MedkitRadiationFilled
+  suffix: Filled
+  components:
+  - type: Storage
+    maxItemSize: Normal
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: FillRadiationMedkit
+
+- type: entityTable
+  id: FillRadiationMedkit
+  table: !type:AllSelector
+    children:
+    - id: PillCanisterPotassiumIodide
+
+# When included with prob: 0.55, pills appear about 50% of the time
+# and a filled radiation medkit about 5% of the time.
+- type: entityTable
+  id: FillRadiationLockerAid
+  table: !type:GroupSelector
+    children:
+    - id: MedkitRadiationFilled
+      weight: 1
+    - id: PillCanisterPotassiumIodide
+      weight: 10
