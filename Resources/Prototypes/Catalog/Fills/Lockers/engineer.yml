@@ -148,6 +148,9 @@
   id: FillLockerAtmospherics
   table: !type:AllSelector
     children:
+    - !type:NestedSelector
+      tableId: FillRadiationLockerAid
+      prob: 0.55
     - id: ClothingMaskGasAtmos
     - id: ClothingOuterSuitAtmosFire
     - id: ClothingHeadHelmetAtmosFire
@@ -196,6 +199,9 @@
   id: FillLockerEngineer
   table: !type:AllSelector
     children:
+    - !type:NestedSelector
+      tableId: FillRadiationLockerAid
+      prob: 0.55
     - id: ClothingHandsGlovesColorYellow
     - id: ClothingMaskGas
     - id: TRayScanner
