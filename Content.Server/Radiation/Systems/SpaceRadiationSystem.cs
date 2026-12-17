@@ -23,7 +23,7 @@ public sealed partial class SpaceRadiationSystem : EntitySystem
 
     private static readonly ProtoId<DamageTypePrototype> RadiationDamageTypeId = "Radiation";
     private DamageTypePrototype _radiationType = default!;
-    private float _damagePerSecond = 20f;
+    private float _damagePerSecond = 0.65f;
     private float _accumulator;
 
     public override void Initialize()
