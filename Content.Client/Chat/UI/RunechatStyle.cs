@@ -53,6 +53,12 @@ public static class RunechatStyle
         return ScaleSize(14, fontSize);
     }
 
+    public static int GetWhisperSize(int fontSize)
+    {
+        // Keep whispers noticeably smaller than normal speech at every selectable size.
+        return Math.Max(1, (int) MathF.Round(fontSize * 0.75f, MidpointRounding.AwayFromZero));
+    }
+
     public static float GetOutline(int pointSize, float scale)
     {
         return pointSize * 96f / 72f / DesignPixelsPerEm * scale;
