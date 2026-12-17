@@ -95,6 +95,10 @@ public partial class RadiationSystem
                 );
             }
 
+            // Add background radiation only while the receiver is outside every grid.
+            if (destTrs.GridUid is null)
+                rads += SpaceIntensity;
+
             // Apply modifier if the destination entity is hidden within a radiation blocking container
             rads = GetAdjustedRadiationIntensity(destUid, rads);
 
