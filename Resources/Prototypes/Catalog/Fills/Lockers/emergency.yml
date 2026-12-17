@@ -30,6 +30,9 @@
   id: FillLockerEmergencyStandard
   table: !type:AllSelector
     children:
+    - !type:NestedSelector
+      tableId: FillRadiationLockerAid
+      prob: 0.55
     - id: BoxMRE
       prob: 0.1
     - id: ClothingMaskBreath
