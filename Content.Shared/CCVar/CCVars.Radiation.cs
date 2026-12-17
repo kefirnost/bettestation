@@ -34,11 +34,11 @@ public sealed partial class CCVars
     ///     Ambient radiation dose per second for entities outside all grids.
     /// </summary>
     public static readonly CVarDef<float> RadiationSpaceIntensity =
-        CVarDef.Create("radiation.space_intensity", 50f, CVar.SERVERONLY);
+        CVarDef.Create("radiation.space_intensity", 0.65f, CVar.SERVERONLY);
 
     /// <summary>
     ///     Ambient radiation damage per second for living entities outside all grids.
     /// </summary>
     public static readonly CVarDef<float> RadiationSpaceDamagePerSecond =
-        CVarDef.Create("radiation.space_damage_per_second", 20f, CVar.SERVERONLY);
+        CVarDef.Create("radiation.space_damage_per_second", 0.65f, CVar.SERVERONLY);
 }
