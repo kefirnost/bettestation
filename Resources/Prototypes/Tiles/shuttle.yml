@@ -1,5 +1,6 @@
 - type: tile
   id: FloorShuttleWhite
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-white-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-white.png
@@ -7,6 +8,7 @@
 
 - type: tile
   id: FloorShuttleGrey
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-grey-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-gray.png
@@ -14,6 +16,7 @@
 
 - type: tile
   id: FloorShuttleBlack
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-black-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-black.png
@@ -21,6 +24,7 @@
 
 - type: tile
   id: FloorShuttleBlue
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-blue-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-blue.png
@@ -28,6 +32,7 @@
 
 - type: tile
   id: FloorShuttleOrange
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-orange-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-orange.png
@@ -35,6 +40,7 @@
 
 - type: tile
   id: FloorShuttlePurple
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-purple-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-purple.png
@@ -42,6 +48,7 @@
 
 - type: tile
   id: FloorShuttleRed
+  shine: 0.4
   parent: BaseStationTile
   name: tiles-red-shuttle-floor
   sprite: /Textures/Tiles/Shuttle/shuttle-red.png

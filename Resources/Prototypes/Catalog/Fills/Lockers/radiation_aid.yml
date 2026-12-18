@@ -1,7 +1,7 @@
 # Rare radiation countermeasures for emergency, engineering, and suit-storage lockers.
 - type: entity
   parent: MedkitRadiation
-  id: MedkitRadiationFilled
+  id: MedkitRadiationLockerFilled
   suffix: Filled
   components:
   - type: Storage
@@ -23,7 +23,7 @@
   id: FillRadiationLockerAid
   table: !type:GroupSelector
     children:
-    - id: MedkitRadiationFilled
+    - id: MedkitRadiationLockerFilled
       weight: 1
     - id: PillCanisterPotassiumIodide
       weight: 10

@@ -1,5 +1,6 @@
 - type: tile
   id: FloorWhiteMarble
+  shine: 0.8
   parent: BaseStationTile
   name: tiles-white-marble
   sprite: /Textures/Tiles/Marble/white-marble.png
@@ -19,6 +20,7 @@
 
 - type: tile
   id: FloorDarkMarble
+  shine: 0.8
   parent: FloorWhiteMarble
   name: tiles-dark-marble
   sprite: /Textures/Tiles/Marble/dark-marble.png

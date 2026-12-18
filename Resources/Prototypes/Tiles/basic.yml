@@ -22,6 +22,7 @@
 
 - type: tile
   id: FloorSteelMono
+  shine: 0.3
   parent: BaseStationTile
   name: tiles-steel-floor-mono
   sprite: /Textures/Tiles/Basic/Gray/gray-mono.png
@@ -125,6 +126,7 @@
 
 - type: tile
   id: FloorWhiteMono
+  shine: 0.3
   parent: BaseStationTile
   name: tiles-white-floor-mono
   sprite: /Textures/Tiles/Basic/White/white-mono.png
@@ -203,6 +205,7 @@
 
 - type: tile
   id: FloorDarkMono
+  shine: 0.3
   parent: BaseStationTile
   name: tiles-dark-floor-mono
   sprite: /Textures/Tiles/Basic/Dark/dark-mono.png

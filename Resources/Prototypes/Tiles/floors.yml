@@ -96,6 +96,7 @@
 # Departmental
 - type: tile
   id: FloorFreezer
+  shine: 0.35
   parent: BaseStationTile
   name: tiles-freezer
   sprite: /Textures/Tiles/freezer.png
@@ -105,6 +106,7 @@
 
 - type: tile
   id: FloorBar
+  shine: 0.3
   parent: BaseStationTile
   name: tiles-bar-floor
   sprite: /Textures/Tiles/Checker/checker-bar.png
@@ -126,6 +128,7 @@
 
 - type: tile
   id: FloorKitchen
+  shine: 0.3
   parent: BaseStationTile
   name: tiles-kitchen-floor
   sprite: /Textures/Tiles/Checker/checker-kitchen.png
@@ -212,6 +215,7 @@
 # Materials
 - type: tile
   id: FloorGold
+  shine: 0.7
   parent: BaseStationTile
   name: tiles-gold-tile
   sprite: /Textures/Tiles/gold.png
@@ -221,6 +225,7 @@
 
 - type: tile
   id: FloorSilver
+  shine: 0.7
   parent: BaseStationTile
   name: tiles-silver-tile
   sprite: /Textures/Tiles/silver.png
