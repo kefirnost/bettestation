@@ -22,7 +22,8 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
     private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilEqualDrawShader = "StencilEqualDraw";
-    private const float BlurMultiplier = 7f;
+    private const float BlurMultiplier = 14f;
+    private const float ContactBlurMultiplier = 4.5f;
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IConfigurationManager _cfgManager = default!;
@@ -40,6 +41,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
     private readonly SharedTransformSystem _xformSystem;
 
     private Color _color;
+    public Color OcclusionColor => _color;
 
     public AmbientOcclusionOverlay()
     {
@@ -111,6 +113,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 }, mapId, expandedBounds);
 
                 FlushAmbientOcclusionPolygons(worldHandle);
+                DrawEntityOcclusion(worldHandle, mapId, expandedBounds.CalcBoundingBox(), worldToTargetMatrix, viewport.Eye!.Rotation);
             }, Color.Transparent);
 
         _clyde.BlurRenderTarget(viewport, res.AOTarget, res.AOBlurBuffer, viewport.Eye!, BlurMultiplier);
@@ -127,6 +130,22 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
         worldHandle.UseShader(_proto.Index(StencilEqualDrawShader).Instance());
         worldHandle.DrawTextureRect(res.AOTarget!.Texture, worldBounds, color);
+
+        // Small objects lose their shadows in the wider wall blur.
+        args.WorldHandle.RenderInRenderTarget(res.AOTarget, () =>
+        {
+            var matrix = res.AOTarget.GetWorldToLocalMatrix(viewport.Eye!, scale);
+            DrawContactOcclusion(worldHandle, matrix, viewport.Eye!.Rotation);
+        }, Color.Transparent);
+        _clyde.BlurRenderTarget(viewport, res.AOTarget, res.AOBlurBuffer, viewport.Eye!, ContactBlurMultiplier);
+        worldHandle.UseShader(_proto.Index(StencilMaskShader).Instance());
+        worldHandle.DrawTextureRect(stencil.Texture, worldBounds);
+        worldHandle.UseShader(_proto.Index(StencilEqualDrawShader).Instance());
+        worldHandle.DrawTextureRect(res.AOTarget.Texture, worldBounds, color);
+
+        DrawSurfaceOcclusion(worldHandle, viewport, res.AOTarget, res.AOBlurBuffer, scale);
+        worldHandle.SetTransform(Matrix3x2.Identity);
+        worldHandle.UseShader(null);
     }
 
     private void OnColorChanged(string value)
@@ -149,6 +168,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
     {
         _cfgManager.UnsubValueChanged(CCVars.AmbientOcclusionColor, OnColorChanged);
         _resources.Dispose();
+        _surfaceTextures.Dispose();
 
         base.DisposeBehavior();
     }

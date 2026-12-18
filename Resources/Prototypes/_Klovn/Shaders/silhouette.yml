@@ -1,0 +1,10 @@
+- type: shader
+  id: KlovnAmbientOcclusionSilhouette
+  kind: source
+  path: /Textures/_Klovn/Shaders/silhouette.swsl
+
+- type: shader
+  id: KlovnAmbientOcclusionMask
+  kind: source
+  path: /Textures/_Klovn/Shaders/masked_texture.swsl
+

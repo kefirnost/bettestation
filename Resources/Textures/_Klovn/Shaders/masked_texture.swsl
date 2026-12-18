@@ -1,0 +1,6 @@
+uniform sampler2D MASK;
+
+void fragment() {
+    vec4 colour = texture2D(TEXTURE, UV);
+    COLOR = vec4(colour.rgb, colour.a * texture2D(MASK, UV).a);
+}

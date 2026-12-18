@@ -5,6 +5,7 @@
   name: closet
   description: A standard-issue Nanotrasen storage unit.
   components:
+  - type: AnimatedStorageDoorVisuals
   - type: Animateable
   - type: ResistLocker
   - type: Transform
@@ -115,6 +116,7 @@
   name: wall closet
   description: A standard-issue Nanotrasen storage unit, now on walls.
   components:
+  - type: AnimatedStorageDoorVisuals
   - type: ResistLocker
   - type: Weldable
   - type: StaticPrice

@@ -1,4 +1,5 @@
 using Content.Shared.CCVar;
+using Content.Client._Klovn.Light;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
 
@@ -24,10 +25,13 @@ public sealed partial class PlanetLightSystem : EntitySystem
 
             if (value)
             {
-                _overlayMan.AddOverlay(new AmbientOcclusionOverlay());
+                var ambient = new AmbientOcclusionOverlay();
+                _overlayMan.AddOverlay(ambient);
+                _overlayMan.AddOverlay(new SurfaceAmbientOcclusionOverlay(ambient));
             }
             else
             {
+                _overlayMan.RemoveOverlay<SurfaceAmbientOcclusionOverlay>();
                 _overlayMan.RemoveOverlay<AmbientOcclusionOverlay>();
             }
         }
@@ -61,6 +65,7 @@ public sealed partial class PlanetLightSystem : EntitySystem
         _overlayMan.RemoveOverlay<LightBlurOverlay>();
         _overlayMan.RemoveOverlay<SunShadowOverlay>();
         _overlayMan.RemoveOverlay<AfterLightTargetOverlay>();
+        _overlayMan.RemoveOverlay<SurfaceAmbientOcclusionOverlay>();
         _overlayMan.RemoveOverlay<AmbientOcclusionOverlay>();
     }
 
