@@ -1,0 +1,44 @@
+- type: decal
+  id: CodexBloodSplatter1
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter1
+
+- type: decal
+  id: CodexBloodSplatter2
+  parent: CodexBloodSplatter1
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter2
+
+- type: decal
+  id: CodexBloodSplatter3
+  parent: CodexBloodSplatter1
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter3
+
+- type: decal
+  id: CodexBloodSplatter4
+  parent: CodexBloodSplatter1
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter4
+
+- type: decal
+  id: CodexBloodSplatter5
+  parent: CodexBloodSplatter1
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter5
+
+- type: decal
+  id: CodexBloodSplatter6
+  parent: CodexBloodSplatter1
+  sprite:
+    sprite: /Textures/_KS14/Effects/Particles/blood_splatter.rsi
+    state: splatter6

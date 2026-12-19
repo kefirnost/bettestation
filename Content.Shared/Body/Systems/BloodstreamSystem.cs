@@ -221,6 +221,12 @@ public sealed partial class BloodstreamSystem : EntitySystem
         var totalFloat = total.Float();
         TryModifyBleedAmount(ent.AsNullable(), totalFloat);
 
+        if (totalFloat > 2.5f)
+        {
+            var particles = new Content.Shared._Codex.Particles.BleedParticlesRequestedEvent(totalFloat, args.Origin);
+            RaiseLocalEvent(ent.Owner, ref particles);
+        }
+
         // Critical hit. Causes target to lose blood, using the bleed rate modifier of the weapon, currently divided by 5
         // The crit chance is currently the bleed rate modifier divided by 25.
         // Higher damage weapons have a higher chance to crit!
